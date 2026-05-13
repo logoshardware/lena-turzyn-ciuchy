@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "@/store/cartStore";
+import { useCart } from "@/store/cart-store";
 import { X, Plus, Minus } from "lucide-react";
 
 export default function CartDrawer({ open, setOpen }: any) {

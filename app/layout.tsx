@@ -1,15 +1,16 @@
 import "./globals.css";
-import Providers from "./providers";
+import Navbar from "@/components/Navbar";
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html lang="en">
-      <body>
-        <Providers>{children}</Providers>
+    <html lang="en" suppressHydrationWarning>
+      <body className="bg-black text-white">
+        <Navbar />
+        {children}
       </body>
     </html>
   );

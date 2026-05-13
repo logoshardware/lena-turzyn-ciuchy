@@ -4,6 +4,42 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ShoppingBag, ArrowRight } from "lucide-react";
 
+/**
+ * SIMPLE NAVBAR (move later to /components/Navbar.tsx in real apps)
+ */
+function Navbar() {
+  return (
+    
+    <header className="fixed top-0 left-0 w-full z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        
+        <Link href="/" className="text-white font-bold tracking-wide">
+          LUXE STORE
+        </Link>
+
+        <nav className="flex items-center gap-6 text-sm text-zinc-400">
+          <Link href="/" className="hover:text-white transition">
+            Home
+          </Link>
+          <Link href="/products" className="hover:text-white transition">
+            Products
+          </Link>
+          <Link href="/cart" className="flex items-center gap-2 hover:text-white transition">
+            <ShoppingBag className="h-4 w-4" />
+            Cart
+          </Link>
+          <Link
+            href="/admin"
+            className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3"
+          >
+            admin
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 export default function LuxuryClothingCatalogue() {
   const products = [
     {
@@ -67,8 +103,12 @@ export default function LuxuryClothingCatalogue() {
   ];
 
   return (
-    <main className="min-h-screen bg-black text-white overflow-hidden">
-      <section className="relative px-6 pt-32 pb-20 text-center">
+    <main className="min-h-screen bg-black text-white overflow-hidden pt-24">
+
+      <Navbar />
+
+      {/* HERO */}
+      <section className="relative px-6 pt-24 pb-20 text-center">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.18),transparent_45%)]" />
 
         <motion.div
@@ -82,22 +122,23 @@ export default function LuxuryClothingCatalogue() {
             NEW LUXURY STREETWEAR COLLECTION
           </div>
 
-          <h1 className="text-5xl font-black tracking-tight sm:text-7xl lg:text-8xl">
-            Extraordinary
+          <h1 className="text-5xl font-black sm:text-7xl lg:text-8xl">
+            Extraordinary{" "}
             <span className="block bg-gradient-to-r from-white to-zinc-500 bg-clip-text text-transparent">
               Fashion Catalogue
             </span>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-zinc-400 sm:text-xl">
+          <p className="mx-auto mt-8 max-w-2xl text-lg text-zinc-400">
             Premium silhouettes. Technical fabrics. Futuristic design.
-            Crafted for the next generation of luxury fashion.
           </p>
         </motion.div>
       </section>
 
+      {/* PRODUCTS */}
       <section className="px-6 pb-24">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
+
           {products.map((product, i) => (
             <motion.div
               key={product.id}
@@ -105,11 +146,12 @@ export default function LuxuryClothingCatalogue() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: i * 0.1 }}
-              className="group relative overflow-hidden rounded-[32px] border border-white/10 bg-zinc-950"
+              className="group overflow-hidden rounded-[32px] border border-white/10 bg-zinc-950"
             >
-              {/* CLICKABLE IMAGE */}
-              <Link href={`/products/${product.slug}`}>
-                <div className="relative h-[500px] overflow-hidden cursor-pointer">
+
+              {/* IMAGE LINK */}
+              <Link href={`/products/${product.slug}`} className="block">
+                <div className="relative h-[500px] overflow-hidden">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -118,111 +160,98 @@ export default function LuxuryClothingCatalogue() {
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
 
-                  <div className="absolute left-6 top-6 rounded-full border border-white/10 bg-black/50 px-4 py-2 text-xs uppercase tracking-[0.25em] backdrop-blur-xl">
+                  <div className="absolute left-6 top-6 rounded-full border border-white/10 bg-black/50 px-4 py-2 text-xs uppercase tracking-[0.25em]">
                     {product.category}
                   </div>
 
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h2 className="text-3xl font-bold">
-                          {product.name}
-                        </h2>
+                  <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+                    <div>
+                      <h2 className="text-3xl font-bold">
+                        {product.name}
+                      </h2>
+                      <p className="text-zinc-300 text-sm mt-2">
+                        {product.description}
+                      </p>
+                    </div>
 
-                        <p className="mt-2 text-zinc-300">
-                          {product.description}
-                        </p>
-                      </div>
-
-                      <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-3 text-xl font-semibold backdrop-blur-xl">
-                        {product.price}
-                      </div>
+                    <div className="rounded-2xl bg-white/10 px-4 py-2 font-semibold">
+                      {product.price}
                     </div>
                   </div>
                 </div>
               </Link>
 
+              {/* DETAILS */}
               <div className="grid gap-6 p-8 lg:grid-cols-2">
+
                 <div>
-                  <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-zinc-500">
-                    Specifications
+                  <h3 className="mb-4 text-sm uppercase text-zinc-500">
+                    Specs
                   </h3>
 
-                  <div className="space-y-3 text-sm text-zinc-300">
-                    {Object.entries(product.specs).map(([key, value]) => (
-                      <div
-                        key={key}
-                        className="flex items-center justify-between rounded-2xl border border-white/5 bg-white/5 px-4 py-3"
-                      >
-                        <span className="capitalize text-zinc-500">
-                          {key}
+                  {Object.entries(product.specs).map(([k, v]) => (
+                    <div
+                      key={k}
+                      className="flex justify-between rounded-xl border border-white/5 bg-white/5 px-4 py-2 mb-2 text-sm"
+                    >
+                      <span className="text-zinc-500 capitalize">{k}</span>
+                      <span>{v}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <h3 className="mb-4 text-sm uppercase text-zinc-500">
+                    Variants
+                  </h3>
+
+                  {product.variations.map((v) => (
+                    <div
+                      key={v.color}
+                      className="mb-3 rounded-xl border border-white/5 bg-white/5 p-3"
+                    >
+                      <div className="flex justify-between">
+                        <span>{v.color}</span>
+                        <span className="text-zinc-500 text-sm">
+                          {v.stock} stock
                         </span>
-
-                        <span>{value}</span>
                       </div>
-                    ))}
-                  </div>
+
+                      <div className="mt-2 flex gap-2 flex-wrap">
+                        {v.sizes.map((s) => (
+                          <span
+                            key={s}
+                            className="text-xs border border-white/10 px-2 py-1 rounded-lg"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
-                <div>
-                  <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-zinc-500">
-                    Variations
-                  </h3>
-
-                  <div className="space-y-4">
-                    {product.variations.map((variation) => (
-                      <div
-                        key={variation.color}
-                        className="rounded-2xl border border-white/5 bg-white/5 p-4"
-                      >
-                        <div className="mb-3 flex items-center justify-between">
-                          <span className="font-medium">
-                            {variation.color}
-                          </span>
-
-                          <span className="text-sm text-zinc-500">
-                            {variation.stock} in stock
-                          </span>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2">
-                          {variation.sizes.map((size) => (
-                            <div
-                              key={size}
-                              className="rounded-xl border border-white/10 bg-black px-3 py-1 text-xs"
-                            >
-                              {size}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-white/5 p-8">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.25em] text-zinc-500">
-                    Product Slug
-                  </p>
+              {/* CTA */}
+              <div className="flex justify-between items-center border-t border-white/5 p-6">
 
-                  <p className="mt-2 font-mono text-sm text-zinc-300">
-                    /products/{product.slug}
-                  </p>
-                </div>
+                <span className="text-xs text-zinc-500 font-mono">
+                  /products/{product.slug}
+                </span>
 
-                {/* BUTTON LINK */}
                 <Link href={`/products/${product.slug}`}>
-                  <button className="group/button flex items-center gap-2 rounded-2xl bg-white px-6 py-4 font-semibold text-black transition hover:scale-105">
+                  <button className="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-black font-semibold hover:scale-105 transition">
                     View Product
-
-                    <ArrowRight className="h-4 w-4 transition group-hover/button:translate-x-1" />
+                    <ArrowRight className="h-4 w-4" />
                   </button>
                 </Link>
+
               </div>
+
             </motion.div>
           ))}
+
         </div>
       </section>
     </main>

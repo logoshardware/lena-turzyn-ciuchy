@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { use, useState } from "react";
+import { useCartStore } from "@/store/cart-store";
+
 import {
   ArrowLeft,
   ShoppingBag,
@@ -13,6 +15,7 @@ import {
   Star,
   Check,
 } from "lucide-react";
+
 
 const products = [
   {
@@ -69,7 +72,283 @@ const products = [
       },
     ],
   },
+
+  {
+    id: 2,
+    slug: "titan-utility-jacket",
+    name: "Titan Utility Jacket",
+    category: "Luxury Jacket",
+    price: 249,
+    rating: 4.8,
+    reviews: 194,
+
+    description:
+      "A premium technical utility jacket engineered with futuristic tailoring and weather-resistant materials.",
+
+    story:
+      "The Titan collection was designed for modern explorers who demand luxury, performance, and technical innovation.",
+
+    features: [
+      "Water-resistant nylon shell",
+      "Luxury thermal mesh lining",
+      "Magnetic front closures",
+      "Utility sleeve pockets",
+      "Minimal reflective branding",
+      "Italian craftsmanship",
+    ],
+
+    specs: {
+      material: "Technical Nylon",
+      fit: "Relaxed",
+      weight: "Midweight",
+      country: "Italy",
+      season: "Winter",
+      warranty: "3 Years",
+    },
+
+    images: [
+      "https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1600&auto=format&fit=crop",
+    ],
+
+    variations: [
+      {
+        color: "Graphite",
+        hex: "#2d2d2d",
+        stock: 10,
+        sizes: ["M", "L", "XL"],
+      },
+      {
+        color: "Olive",
+        hex: "#556b2f",
+        stock: 6,
+        sizes: ["S", "M", "L"],
+      },
+    ],
+  },
+
+  {
+    id: 3,
+    slug: "nova-essential-tee",
+    name: "Nova Essential Tee",
+    category: "Luxury T-Shirt",
+    price: 69,
+    rating: 4.7,
+    reviews: 312,
+
+    description:
+      "A minimalist heavyweight tee crafted from premium organic cotton with an oversized luxury fit.",
+
+    story:
+      "Inspired by Scandinavian minimalism and futuristic streetwear culture, Nova elevates everyday essentials.",
+
+    features: [
+      "280 GSM heavyweight cotton",
+      "Oversized silhouette",
+      "Drop shoulder fit",
+      "Soft enzyme wash",
+      "Luxury neckline finish",
+      "Made in Portugal",
+    ],
+
+    specs: {
+      material: "100% Organic Cotton",
+      fit: "Relaxed",
+      weight: "280 GSM",
+      country: "Portugal",
+      season: "Summer",
+      warranty: "1 Year",
+    },
+
+    images: [
+      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop",
+    ],
+
+    variations: [
+      {
+        color: "White",
+        hex: "#ffffff",
+        stock: 20,
+        sizes: ["S", "M", "L", "XL"],
+      },
+      {
+        color: "Charcoal",
+        hex: "#333333",
+        stock: 12,
+        sizes: ["M", "L", "XL"],
+      },
+    ],
+  },
+
+  {
+    id: 4,
+    slug: "aether-cargo-pants",
+    name: "Aether Cargo Pants",
+    category: "Luxury Pants",
+    price: 179,
+    rating: 4.9,
+    reviews: 167,
+
+    description:
+      "Tailored cargo pants combining futuristic utility aesthetics with premium luxury comfort.",
+
+    story:
+      "The Aether collection blends military-inspired utility design with elevated luxury tailoring.",
+
+    features: [
+      "Technical stretch fabric",
+      "Tailored cargo pockets",
+      "Water-resistant coating",
+      "Elastic luxury waistband",
+      "Premium zippers",
+      "Made in Japan",
+    ],
+
+    specs: {
+      material: "Technical Cotton Blend",
+      fit: "Tapered",
+      weight: "Midweight",
+      country: "Japan",
+      season: "All Season",
+      warranty: "2 Years",
+    },
+
+    images: [
+      "https://images.unsplash.com/photo-1506629905607-d405b7a2c5f4?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1600&auto=format&fit=crop",
+    ],
+
+    variations: [
+      {
+        color: "Shadow Black",
+        hex: "#0f0f0f",
+        stock: 9,
+        sizes: ["S", "M", "L", "XL"],
+      },
+      {
+        color: "Sand",
+        hex: "#c2b280",
+        stock: 5,
+        sizes: ["M", "L"],
+      },
+    ],
+  },
+
+  {
+    id: 5,
+    slug: "velour-shadow-coat",
+    name: "Velour Shadow Coat",
+    category: "Luxury Coat",
+    price: 399,
+    rating: 5.0,
+    reviews: 88,
+
+    description:
+      "A statement luxury coat crafted with ultra-soft velour textures and architectural silhouettes.",
+
+    story:
+      "Inspired by luxury European fashion houses and brutalist architecture, the Shadow Coat embodies elegance and dominance.",
+
+    features: [
+      "Premium velour exterior",
+      "Luxury satin lining",
+      "Architectural silhouette",
+      "Double-breasted closure",
+      "Tailored shoulder structure",
+      "Handmade in Italy",
+    ],
+
+    specs: {
+      material: "Premium Velour",
+      fit: "Tailored",
+      weight: "Heavyweight",
+      country: "Italy",
+      season: "Winter",
+      warranty: "5 Years",
+    },
+
+    images: [
+      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1600&auto=format&fit=crop",
+    ],
+
+    variations: [
+      {
+        color: "Midnight Black",
+        hex: "#111111",
+        stock: 4,
+        sizes: ["M", "L", "XL"],
+      },
+      {
+        color: "Ivory",
+        hex: "#f5f5f0",
+        stock: 2,
+        sizes: ["S", "M"],
+      },
+    ],
+  },
+
+  {
+    id: 6,
+    slug: "mono-tech-sneakers",
+    name: "Mono Tech Sneakers",
+    category: "Luxury Sneakers",
+    price: 219,
+    rating: 4.8,
+    reviews: 271,
+
+    description:
+      "Futuristic luxury sneakers engineered with advanced comfort technology and minimalist aesthetics.",
+
+    story:
+      "Mono was designed for creators, innovators, and modern visionaries seeking technical luxury footwear.",
+
+    features: [
+      "Ultra-lightweight sole",
+      "Technical mesh upper",
+      "Luxury memory foam insole",
+      "Reflective detailing",
+      "Minimal silhouette",
+      "Made in Germany",
+    ],
+
+    specs: {
+      material: "Technical Mesh",
+      fit: "True to Size",
+      weight: "Ultra Lightweight",
+      country: "Germany",
+      season: "All Season",
+      warranty: "2 Years",
+    },
+
+    images: [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?q=80&w=1600&auto=format&fit=crop",
+    ],
+
+    variations: [
+      {
+        color: "White",
+        hex: "#ffffff",
+        stock: 18,
+        sizes: ["40", "41", "42", "43", "44"],
+      },
+      {
+        color: "Black",
+        hex: "#000000",
+        stock: 11,
+        sizes: ["41", "42", "43", "44"],
+      },
+    ],
+  },
 ];
+
 
 export default function ProductPage({
   params,
@@ -77,11 +356,11 @@ export default function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   // FIXED SLUG
-const resolvedParams = use(params);
+  const resolvedParams = use(params);
 
-const slug = decodeURIComponent(
-  resolvedParams.slug
-);
+  const slug = decodeURIComponent(
+    resolvedParams.slug
+  );
   // FIXED PRODUCT FINDER
   const product = products.find(
     (p) =>
@@ -106,7 +385,7 @@ const slug = decodeURIComponent(
             href="/"
             className="mt-8 inline-flex rounded-2xl bg-white px-6 py-4 font-semibold text-black"
           >
-            Back Home
+            Back
           </Link>
         </div>
       </main>
@@ -126,33 +405,21 @@ const slug = decodeURIComponent(
     product.variations[0].sizes[0]
   );
 
+  const [images, setsImages] = useState(
+    product.images
+  );
+  const addItem = useCartStore((state) => state.addItem);
+
   return (
     <main className="min-h-screen overflow-hidden bg-black text-white">
       {/* BACKGROUND */}
       <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_35%)]" />
-
-      {/* NAVBAR */}
-      <div className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-2xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-zinc-400 transition hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <button className="rounded-2xl border border-white/10 bg-white/5 p-3 transition hover:bg-white/10">
-              <Heart className="h-5 w-5" />
-            </button>
-
-            <button className="rounded-2xl bg-white px-5 py-3 font-semibold text-black transition hover:scale-105">
-              Add To Cart
-            </button>
-          </div>
-        </div>
-      </div>
+      <Link
+        href="/"
+        className="mt-8 inline-flex rounded-2xl bg-white px-6 py-4 font-semibold text-black"
+      >
+        Back
+      </Link>
 
       {/* PRODUCT SECTION */}
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-16 lg:grid-cols-2">
@@ -181,11 +448,10 @@ const slug = decodeURIComponent(
               <button
                 key={image}
                 onClick={() => setSelectedImage(image)}
-                className={`relative overflow-hidden rounded-3xl border transition ${
-                  selectedImage === image
-                    ? "border-white"
-                    : "border-white/10"
-                }`}
+                className={`relative overflow-hidden rounded-3xl border transition ${selectedImage === image
+                  ? "border-white"
+                  : "border-white/10"
+                  }`}
               >
                 <div className="relative h-40">
                   <Image
@@ -253,11 +519,10 @@ const slug = decodeURIComponent(
                     setSelectedColor(variation);
                     setSelectedSize(variation.sizes[0]);
                   }}
-                  className={`flex items-center gap-3 rounded-2xl border px-5 py-4 transition ${
-                    selectedColor.color === variation.color
-                      ? "border-white bg-white text-black"
-                      : "border-white/10 bg-white/5"
-                  }`}
+                  className={`flex items-center gap-3 rounded-2xl border px-5 py-4 transition ${selectedColor.color === variation.color
+                    ? "border-white bg-white text-black"
+                    : "border-white/10 bg-white/5"
+                    }`}
                 >
                   <div
                     className="h-5 w-5 rounded-full border border-black/20"
@@ -283,11 +548,10 @@ const slug = decodeURIComponent(
                 <button
                   key={size}
                   onClick={() => setSelectedSize(size)}
-                  className={`rounded-2xl border px-6 py-4 text-sm font-semibold transition ${
-                    selectedSize === size
-                      ? "border-white bg-white text-black"
-                      : "border-white/10 bg-white/5"
-                  }`}
+                  className={`rounded-2xl border px-6 py-4 text-sm font-semibold transition ${selectedSize === size
+                    ? "border-white bg-white text-black"
+                    : "border-white/10 bg-white/5"
+                    }`}
                 >
                   {size}
                 </button>
@@ -302,7 +566,20 @@ const slug = decodeURIComponent(
 
           {/* BUTTONS */}
           <div className="mt-12 flex gap-4">
-            <button className="flex flex-1 items-center justify-center gap-3 rounded-3xl bg-white px-8 py-5 text-lg font-bold text-black transition hover:scale-[1.02]">
+            <button
+              onClick={() => {
+                addItem({
+                  id: product.id,
+                  name: product.name,
+                  price: product.price,
+                  image: product.images[0],
+                });
+
+                // optional debug
+                console.log("Added to cart:", product.name);
+              }}
+              className="flex flex-1 items-center justify-center gap-3 rounded-3xl bg-white px-8 py-5 text-lg font-bold text-black transition hover:scale-[1.02]"
+            >
               <ShoppingBag className="h-5 w-5" />
               Add To Cart
             </button>

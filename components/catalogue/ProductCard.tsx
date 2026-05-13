@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "@/store/cartStore";
+import { useCart } from "@/store/cart-store";
 import { getRecommendations } from "@/lib/recommendations";
 import { products } from "@/data/products";
 

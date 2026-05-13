@@ -1,58 +1,48 @@
-import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 
-export async function GET() {
+// DELETE PRODUCT
+export async function DELETE(req: Request) {
   try {
-    const products = await prisma.product.findMany({
-      include: {
-        variants: true,
-        images: true,
+    let id;
+
+    // safer parsing (handles Turbopack / edge weirdness)
+    try {
+      const body = await req.json();
+      id = body?.id;
+    } catch {
+      id = null;
+    }
+
+    if (!id) {
+      return NextResponse.json(
+        { error: "Missing id" },
+        { status: 400 }
+      );
+    }
+
+    const productId = Number(id);
+
+    if (isNaN(productId)) {
+      return NextResponse.json(
+        { error: "Invalid id" },
+        { status: 400 }
+      );
+    }
+
+    const deleted = await prisma.product.delete({
+      where: {
+        id: productId,
       },
     });
 
-    return NextResponse.json(products);
-  } catch (error) {
-    console.error("PRODUCTS API ERROR:", error);
+    return NextResponse.json({ success: true, deleted });
+
+  } catch (error: any) {
+    console.error("DELETE ERROR:", error);
 
     return NextResponse.json(
-      { error: "Failed to fetch products" },
-      { status: 500 }
-    );
-  }
-}
-
-export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-
-    const product = await prisma.product.create({
-      data: {
-        name: body.name,
-        description: body.description,
-        images: {
-          create:
-            body.images?.map((url: string) => ({
-              url,
-            })) || [],
-        },
-        variants: {
-          create:
-            body.variants?.map((v: any) => ({
-              name: v.name,
-              sku: v.sku,
-              price: Number(v.price),
-              stock: Number(v.stock),
-            })) || [],
-        },
-      },
-    });
-
-    return NextResponse.json(product);
-  } catch (error) {
-    console.error("PRODUCT CREATE ERROR:", error);
-
-    return NextResponse.json(
-      { error: "Failed to create product" },
+      { error: error.message || "Delete failed" },
       { status: 500 }
     );
   }

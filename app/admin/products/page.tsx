@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 export default function ProductsPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   // =========================
@@ -139,35 +138,39 @@ export default function ProductsPage() {
   // =========================
   // DELETE PRODUCT
   // =========================
-async function deleteProduct(id: string) {
-  const confirmed = confirm("Delete this product?");
-  if (!confirmed) return;
+  async function deleteProduct(id: number) {
+    const confirmed = confirm("Delete this product?");
+    if (!confirmed) return;
 
-  setDeletingId(id);
+    setDeletingId(String(id));
 
-  try {
-    const res = await fetch("/api/products", {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ id }),
-    });
+    try {
+      const res = await fetch("/api/products", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id }),
+      });
 
-    if (!res.ok) {
-      alert("Failed to delete product");
-      return;
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        throw new Error(data?.error || "Delete failed");
+      }
+
+      // instant UI update
+      setProducts((prev) =>
+        prev.filter((p) => p.id !== id)
+      );
+
+    } catch (err: any) {
+      console.error(err);
+      alert(err.message || "Delete failed");
+    } finally {
+      setDeletingId(null);
     }
-
-    setProducts((prev) => prev.filter((p) => p.id !== id));
-  } catch (err) {
-    console.error(err);
-    alert("Delete failed");
-  } finally {
-    setDeletingId(null);
   }
-}
-
   // =========================
   // EDIT PRODUCT
   // =========================
@@ -187,16 +190,16 @@ async function deleteProduct(id: string) {
 
     setVariants(
       Array.isArray(p.variants) &&
-      p.variants.length > 0
+        p.variants.length > 0
         ? p.variants
         : [
-            {
-              name: "Default",
-              sku: "",
-              price: 0,
-              stock: 0,
-            },
-          ]
+          {
+            name: "Default",
+            sku: "",
+            price: 0,
+            stock: 0,
+          },
+        ]
     );
 
     setEditId(p.id);
@@ -330,14 +333,12 @@ async function deleteProduct(id: string) {
                     >
                       Edit
                     </button>
-
                     <button
-                      onClick={() =>
-                        deleteProduct(p.id)
-                      }
-                      className="text-red-400 hover:text-red-300"
+                      onClick={() => deleteProduct(p.id)}
+                      disabled={deletingId === String(p.id)}
+                      className="text-red-400 hover:text-red-300 disabled:opacity-50"
                     >
-                      Delete
+                      {deletingId === String(p.id) ? "Deleting..." : "Delete"}
                     </button>
 
                   </td>
@@ -379,7 +380,6 @@ async function deleteProduct(id: string) {
 
             {/* PRICE */}
             <input
-              type="number"
               className="w-full p-3 rounded-xl bg-zinc-800 outline-none"
               placeholder="Price"
               value={form.price}
@@ -483,3 +483,4 @@ async function deleteProduct(id: string) {
     </div>
   );
 }
+

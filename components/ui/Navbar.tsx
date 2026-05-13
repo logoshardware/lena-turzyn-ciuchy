@@ -1,23 +1,30 @@
 "use client";
 
 import Link from "next/link";
+import { ShoppingCart } from "lucide-react";
+import { useCartStore } from "@/store/cart-store";
 
 export default function Navbar() {
-  return (
-    <div className="fixed top-0 w-full bg-white/70 backdrop-blur-xl border-b z-50">
-      <div className="container flex justify-between items-center py-4">
-        
-        <Link href="/" className="font-semibold text-lg">
-          NuroStore
-        </Link>
+  const items = useCartStore((state) => state.items);
 
-        <div className="flex gap-6 text-sm text-gray-600">
-          <Link href="/products">Shop</Link>
-          <Link href="/products">New</Link>
-          <Link href="/products">Men</Link>
-          <Link href="/products">Women</Link>
-        </div>
-      </div>
-    </div>
+  const count = items.reduce(
+    (acc, item) => acc + item.quantity,
+    0
+  );
+
+  return (
+    <nav className="flex justify-between p-6 border-b">
+      <Link href="/">Store</Link>
+
+      <Link href="/cart" className="relative">
+        <ShoppingCart />
+
+        {count > 0 && (
+          <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+            {count}
+          </span>
+        )}
+      </Link>
+    </nav>
   );
 }
