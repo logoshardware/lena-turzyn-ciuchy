@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
-import { useCartStore } from "@/store/cart-store";
+import { useCart } from "@/store/cart-store";
 
 export default function Navbar() {
-  const items = useCartStore((state) => state.items);
+  const items = useCart((state) => state.items);
 
   const count = items.reduce(
     (acc, item) => acc + item.quantity,

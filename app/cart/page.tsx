@@ -1,13 +1,13 @@
 "use client";
 
-import { useCartStore } from "@/store/cart-store";
+import { useCart } from "@/store/cart-store";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import toast from "react-hot-toast";
 
 export default function CartPage() {
   const { items, addItem, removeItem, clearCart } =
-    useCartStore();
+    useCart();
 
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -41,7 +41,7 @@ export default function CartPage() {
                 {/* IMAGE */}
                 <div className="relative w-28 h-28 rounded-2xl overflow-hidden">
                   <Image
-                    src={item.image}
+                    src={item.image ?? "/placeholder.png"}
                     alt={item.name}
                     fill
                     className="object-cover"

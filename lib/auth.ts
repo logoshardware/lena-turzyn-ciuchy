@@ -1,27 +1,43 @@
-import CredentialsProvider from "next-auth/providers/credentials";
-import { prisma } from "./prisma";
+import NextAuth from "next-auth";
+import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
+import { prisma } from "@/lib/prisma";
 
-export const authOptions = {
+export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
-    CredentialsProvider({
+    Credentials({
+      credentials: {
+        email: {},
+        password: {},
+      },
+
       async authorize(credentials) {
+        const email = String(credentials?.email);
+        const password = String(credentials?.password);
+
+        if (!email || !password) return null;
+
         const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
+          where: { email },
         });
 
-        if (!user) return null;
+        if (!user || !user.password) return null;
 
-        const valid = await bcrypt.compare(
-          credentials.password,
-          user.password
-        );
+        const valid = await bcrypt.compare(password, user.password);
 
         if (!valid) return null;
 
-        return user;
+        return {
+          id: user.id,
+          email: user.email,
+        };
       },
     }),
   ],
-  session: { strategy: "jwt" },
-};
+
+  session: {
+    strategy: "jwt",
+  },
+
+  secret: process.env.AUTH_SECRET,
+});

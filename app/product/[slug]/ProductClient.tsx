@@ -69,32 +69,24 @@ export default function ProductClient({ product }: any) {
         {/* ================= */}
         {/* VARIANTS */}
         {/* ================= */}
-        {product.variants?.length > 0 && (
+        {product.variants && product.variants.length > 0 && (
           <div>
             <h3 className="text-sm text-zinc-500 mb-2">
               Variants
             </h3>
 
             <div className="flex gap-2 flex-wrap">
-
-              {product.variants.map((v: any) => (
+              {product.variants?.map((variant: string) => (
                 <button
-                  key={v.name}
-                  onClick={() => setVariant(v)}
-                  className={`px-4 py-2 rounded-xl border ${
-                    variant?.name === v.name
-                      ? "bg-black text-white"
-                      : "border-zinc-700"
-                  }`}
+                  key={variant}
+                  className="px-4 py-2 rounded-xl border"
                 >
-                  {v.name}
+                  {variant}
                 </button>
               ))}
-
             </div>
           </div>
         )}
-
         {/* ================= */}
         {/* SPECS */}
         {/* ================= */}

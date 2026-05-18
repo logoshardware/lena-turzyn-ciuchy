@@ -11,23 +11,19 @@ export default function NewProduct() {
     name: "",
     sku: "",
     price: 0,
-    category: "Men",
+    category: "",
     image: "",
   });
 
+
   function handleSubmit() {
     const newProduct = {
-      id: Date.now(),
-      slug: form.name.toLowerCase().replace(/\s+/g, "-"),
-      rating: 0,
-      reviews: 0,
-      sizes: [],
-      colors: [],
-      brand: "Custom",
-      description: "",
-      material: "",
-      features: [],
-      ...form,
+      id: crypto.randomUUID(),
+      name: form.name,
+      sku: form.sku,
+      price: form.price,
+      category: form.category,
+      image: form.image,
     };
 
     addProduct(newProduct);
@@ -52,13 +48,16 @@ export default function NewProduct() {
         />
 
         <input
-          placeholder="SKU"
-          className="border p-3 w-full"
+          value={form.sku}
           onChange={(e) =>
-            setForm({ ...form, sku: e.target.value })
+            setForm({
+              ...form,
+              sku: e.target.value,
+            })
           }
+          placeholder="SKU"
+          className="border p-3 rounded-xl"
         />
-
         <input
           type="number"
           placeholder="Price"

@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 
-// Define the shape of your product (add more fields if needed)
+interface Variant {
+  name: string;
+  price?: number;
+}
+
 interface Product {
   name: string;
   sku?: string;
@@ -10,38 +14,41 @@ interface Product {
   description: string;
   image?: string;
   images?: string[];
-  variants?: Array<{
-    name: string;
-    price?: number;
-  }>;
+  variants?: Variant[];
   specs?: string;
 }
 
-export default function ProductClient({ product }: { product: Product }) {
-  const [image, setImage] = useState(
-    product.images?.[0] || product.image || ""
+export default function ProductClient({
+  product,
+}: {
+  product: Product;
+}) {
+  const thumbnailImages =
+    product.images && product.images.length > 0
+      ? product.images
+      : product.image
+      ? [product.image]
+      : [];
+
+  const [image, setImage] = useState<string>(
+    thumbnailImages[0] || ""
   );
 
-  const [variant, setVariant] = useState(
+  const [variant, setVariant] = useState<Variant | null>(
     product.variants?.[0] || null
   );
 
   const price = variant?.price ?? product.price;
 
-  // Safe images array for thumbnails
-  const thumbnailImages = product.images?.length
-    ? product.images
-    : product.image
-    ? [product.image]
-    : [];
-
   return (
-    <div className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12">
+    <div className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 text-white">
+      
       {/* ================= */}
       {/* GALLERY */}
       {/* ================= */}
       <div className="space-y-4">
-        <div className="rounded-2xl overflow-hidden bg-zinc-900">
+        
+        <div className="rounded-3xl overflow-hidden bg-zinc-900 border border-white/10">
           <img
             src={image}
             alt={product.name}
@@ -49,47 +56,65 @@ export default function ProductClient({ product }: { product: Product }) {
           />
         </div>
 
-        <div className="flex gap-2 flex-wrap">
-          {thumbnailImages.map((img: string, i: number) => (
-            <img
-              key={i}
-              src={img}
-              alt={`${product.name} thumbnail ${i + 1}`}
-              onClick={() => setImage(img)}
-              className="w-16 h-16 object-cover rounded-lg cursor-pointer border border-zinc-700 hover:scale-105 transition"
-            />
-          ))}
-        </div>
+        {thumbnailImages.length > 0 && (
+          <div className="flex gap-3 flex-wrap">
+            {thumbnailImages.map((img, i) => (
+              <img
+                key={i}
+                src={img}
+                alt={`${product.name}-${i}`}
+                onClick={() => setImage(img)}
+                className={`w-20 h-20 object-cover rounded-xl cursor-pointer border transition ${
+                  image === img
+                    ? "border-white scale-105"
+                    : "border-zinc-700 hover:border-zinc-400"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* ================= */}
-      {/* INFO */}
+      {/* PRODUCT INFO */}
       {/* ================= */}
-      <div className="space-y-6">
-        <h1 className="text-4xl font-semibold">{product.name}</h1>
+      <div className="space-y-8">
 
-        <p className="text-zinc-500">
-          SKU: {product.sku || "N/A"}
+        <div>
+          <p className="text-zinc-500 text-sm mb-2">
+            SKU: {product.sku || "N/A"}
+          </p>
+
+          <h1 className="text-5xl font-black tracking-tight">
+            {product.name}
+          </h1>
+        </div>
+
+        <div className="text-3xl font-semibold">
+          €{price}
+        </div>
+
+        <p className="text-zinc-400 leading-relaxed text-lg">
+          {product.description}
         </p>
-
-        <div className="text-2xl font-medium">€{price}</div>
-
-        <p className="text-zinc-600">{product.description}</p>
 
         {/* ================= */}
         {/* VARIANTS */}
         {/* ================= */}
-        {product.variants?.length > 0 && (
+        {(product.variants?.length ?? 0) > 0 && (
           <div>
-            <h3 className="text-sm text-zinc-500 mb-2">Variants</h3>
-            <div className="flex gap-2 flex-wrap">
-              {product.variants.map((v) => (
+            <h3 className="text-sm uppercase tracking-wider text-zinc-500 mb-4">
+              Variants
+            </h3>
+
+            <div className="flex gap-3 flex-wrap">
+              {product.variants?.map((v) => (
                 <button
                   key={v.name}
                   onClick={() => setVariant(v)}
-                  className={`px-4 py-2 rounded-xl border transition ${
+                  className={`px-5 py-3 rounded-2xl border transition-all duration-200 ${
                     variant?.name === v.name
-                      ? "bg-black text-white border-black"
+                      ? "bg-white text-black border-white"
                       : "border-zinc-700 hover:border-zinc-400"
                   }`}
                 >
@@ -104,23 +129,32 @@ export default function ProductClient({ product }: { product: Product }) {
         {/* SPECS */}
         {/* ================= */}
         {product.specs && (
-          <div className="bg-zinc-900 p-4 rounded-xl">
-            <h3 className="text-sm text-zinc-400 mb-2">Specs</h3>
-            <p className="text-zinc-300 whitespace-pre-line">{product.specs}</p>
+          <div className="rounded-3xl border border-white/10 bg-zinc-900/70 p-6">
+            <h3 className="text-sm uppercase tracking-wider text-zinc-500 mb-4">
+              Specifications
+            </h3>
+
+            <p className="text-zinc-300 whitespace-pre-line leading-relaxed">
+              {product.specs}
+            </p>
           </div>
         )}
 
         {/* ================= */}
         {/* ACTIONS */}
         {/* ================= */}
-        <div className="flex gap-3 pt-4">
-          <button className="flex-1 bg-black text-white py-3 rounded-xl font-medium hover:bg-zinc-800 transition">
-            Add to cart
+        <div className="flex gap-4 pt-4">
+
+          <button className="flex-1 rounded-2xl bg-white text-black py-4 font-semibold hover:scale-[1.02] transition">
+            Add to Cart
           </button>
-          <button className="flex-1 border border-zinc-700 py-3 rounded-xl font-medium hover:bg-zinc-100 transition">
-            Buy now
+
+          <button className="flex-1 rounded-2xl border border-zinc-700 py-4 font-semibold hover:bg-zinc-900 transition">
+            Buy Now
           </button>
+
         </div>
+
       </div>
     </div>
   );

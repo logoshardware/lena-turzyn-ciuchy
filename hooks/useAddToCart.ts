@@ -1,7 +1,7 @@
-import { useCart } from "@/store/cart";
+import { useCart } from "@/store/cart-store";
 
 export function useAddToCart() {
-  const addToCart = useCart((state) => state.addToCart);
+  const addItem = useCart((state) => state.addItem);
 
   return (item: {
     id: number;
@@ -12,8 +12,9 @@ export function useAddToCart() {
     size?: string;
     quantity?: number;
   }) => {
-    addToCart({
+    addItem({
       ...item,
+      id: String(item.id),
       quantity: item.quantity ?? 1,
     });
   };

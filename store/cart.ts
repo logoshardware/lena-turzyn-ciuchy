@@ -2,7 +2,22 @@
 
 import { create } from "zustand";
 
-export const useCartStore = create((set, get) => ({
+type CartItem = {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  quantity: number;
+};
+
+type CartStore = {
+  items: CartItem[];
+  addItem: (item: Omit<CartItem, "quantity">) => void;
+  removeItem: (id: string) => void;
+  clearCart: () => void;
+};
+
+export const useCart = create<CartStore>((set, get) => ({
   items: [],
 
   addItem: (item) => {

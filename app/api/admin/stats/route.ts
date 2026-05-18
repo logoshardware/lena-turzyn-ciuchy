@@ -7,8 +7,9 @@ export async function GET() {
     prisma.order.findMany(),
   ]);
 
-  const revenue = orders.reduce((a, b) => a + (b.total || 0), 0);
-
+const revenue = orders.reduce((a: number, b: { total?: number }) => {
+  return a + (b.total ?? 0);
+}, 0);
   return NextResponse.json({
     products,
     orders: orders.length,

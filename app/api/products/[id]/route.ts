@@ -1,45 +1,47 @@
-import { prisma } from "@/lib/prisma";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function POST(req: Request) {
-  try {
-    const body = await req.json();
+// GET - Fetch single product
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
 
-    console.log("PRODUCT BODY:", body);
+  // TODO: Replace with real database query (Prisma, Drizzle, etc.)
+  return NextResponse.json({
+    id,
+    name: "Sample Product",
+    price: 129.99,
+    slug: `product-${id}`,
+    images: ["/images/placeholder.jpg"],
+    inStock: true,
+    description: "Product description here...",
+  });
+}
 
-    const product = await prisma.product.create({
-      data: {
-        name: body.name,
-        description: body.description || "",
-        price: Number(body.price || 0),
-        stock: Number(body.stock || 0),
-        image: body.image || "",
+// PUT - Update product
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  const body = await request.json();
 
-        // ✅ SAFE FIX (prevents crash)
-        images: {
-          create: (body.images ?? []).map((url: string) => ({
-            url,
-          })),
-        },
+  return NextResponse.json({
+    message: `Product ${id} updated`,
+    id,
+    ...body,
+  });
+}
 
-        variants: {
-          create: (body.variants ?? []).map((v: any) => ({
-            name: v.name || "Default",
-            sku: v.sku || "",
-            price: Number(v.price || 0),
-            stock: Number(v.stock || 0),
-          })),
-        },
-      },
-    });
+// DELETE - Delete product
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
 
-    return NextResponse.json(product);
-  } catch (error) {
-    console.error("PRODUCT CREATE ERROR:", error);
-
-    return NextResponse.json(
-      { error: "Product creation failed" },
-      { status: 500 }
-    );
-  }
+  return NextResponse.json({
+    message: `Product ${id} deleted successfully`,
+  });
 }

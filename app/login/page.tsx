@@ -83,7 +83,8 @@ export default function LoginPage() {
 
         {/* demo */}
         <p className="mt-6 text-center text-sm text-zinc-400">
-          Demo: admin@example.com / admin123
+          User: admin@test.com
+          Password: 1234"
         </p>
       </form>
     </div>

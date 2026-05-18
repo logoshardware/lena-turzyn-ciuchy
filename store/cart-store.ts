@@ -1,7 +1,4 @@
-"use client";
-
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
 
 type CartItem = {
   id: string;
@@ -13,51 +10,62 @@ type CartItem = {
 
 type CartStore = {
   items: CartItem[];
-
-  addItem: (item: Omit<CartItem, "quantity">) => void;
+  addItem: (item: CartItem) => void;
   removeItem: (id: string) => void;
+  increase: (id: string) => void;
+  decrease: (id: string) => void;
   clearCart: () => void;
 };
 
-export const useCartStore = create<CartStore>()(
-  persist(
-    (set, get) => ({
-      items: [],
+export const useCart = create<CartStore>((set) => ({
+  items: [],
 
-      addItem: (item) => {
-        const existing = get().items.find(
-          (i) => i.id === item.id
-        );
+  addItem: (item) =>
+    set((state) => {
+      const exists = state.items.find((i) => i.id === item.id);
 
-        if (existing) {
-          set({
-            items: get().items.map((i) =>
-              i.id === item.id
-                ? { ...i, quantity: i.quantity + 1 }
-                : i
-            ),
-          });
-        } else {
-          set({
-            items: [
-              ...get().items,
-              { ...item, quantity: 1 },
-            ],
-          });
-        }
-      },
-
-      removeItem: (id) =>
-        set({
-          items: get().items.filter(
-            (i) => i.id !== id
+      if (exists) {
+        return {
+          items: state.items.map((i) =>
+            i.id === item.id
+              ? { ...i, quantity: i.quantity + 1 }
+              : i
           ),
-        }),
+        };
+      }
 
-      clearCart: () => set({ items: [] }),
+      return {
+        items: [...state.items, item],
+      };
     }),
-    {
-      name: "cart-storage", // 👈 localStorage key
-    }
-  )
-);
+
+  removeItem: (id) =>
+    set((state) => ({
+      items: state.items.filter((item) => item.id !== id),
+    })),
+
+  increase: (id) =>
+    set((state) => ({
+      items: state.items.map((item) =>
+        item.id === id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      ),
+    })),
+
+  decrease: (id) =>
+    set((state) => ({
+      items: state.items
+        .map((item) =>
+          item.id === id
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0),
+    })),
+
+  clearCart: () =>
+    set(() => ({
+      items: [],
+    })),
+}));

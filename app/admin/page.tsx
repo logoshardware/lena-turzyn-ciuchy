@@ -293,7 +293,7 @@ export default function AdminDashboard() {
               )}
 
               <div className="flex justify-end gap-2 pt-2">
-                <Button onClick={() => setOpen(false)} variant="outline">
+                <Button onClick={() => setOpen(false)}>
                   Cancel
                 </Button>
                 <Button

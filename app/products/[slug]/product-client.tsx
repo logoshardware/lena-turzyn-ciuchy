@@ -67,7 +67,7 @@ export default function ProductClient({ product }: any) {
         {/* ================= */}
         {/* VARIANTS */}
         {/* ================= */}
-        {product.variants?.length > 0 && (
+        {product.variants && product.variants.length > 0 && (
           <div>
 
             <h3 className="text-sm text-zinc-500 mb-2">

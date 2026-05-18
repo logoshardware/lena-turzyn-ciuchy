@@ -5,7 +5,7 @@ import { getRecommendations } from "@/lib/recommendations";
 import { products } from "@/data/products";
 
 export default function ProductClient({ product }: any) {
-  const addToCart = useCart((s) => s.addToCart);
+  const addToCart = useCart((s) => s.addItem);
 
   const related = getRecommendations(products, product);
 

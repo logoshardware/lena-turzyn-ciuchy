@@ -1,31 +1,67 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-let orders = [
-  {
-    id: "1",
-    customer: "John Doe",
-    total: 120,
+// GET - Fetch single order
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+
+  // TODO: Replace with real database query
+  return NextResponse.json({
+    id,
+    orderNumber: `ORD-${id}`,
     status: "pending",
+    total: 129.99,
+    customer: {
+      name: "Lena Turzyn",
+      email: "lena@example.com",
+    },
     createdAt: new Date().toISOString(),
-    items: [
-      { name: "T-Shirt", price: 60, qty: 2 },
-    ],
-  },
-];
-
-export async function GET(_: Request, { params }: any) {
-  const order = orders.find((o) => o.id === params.id);
-  return NextResponse.json(order || null);
+  });
 }
 
-export async function PATCH(req: Request, { params }: any) {
-  const body = await req.json();
+// POST - Create new order (optional, usually not under [id])
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  const body = await request.json();
 
-  orders = orders.map((o) =>
-    o.id === params.id ? { ...o, ...body } : o
-  );
+  // TODO: Save to database
+  return NextResponse.json({
+    message: "Order created",
+    id,
+    ...body,
+  }, { status: 201 });
+}
 
-  const updated = orders.find((o) => o.id === params.id);
+// PUT - Update order
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  const body = await request.json();
 
-  return NextResponse.json(updated);
+  // TODO: Update in database
+  return NextResponse.json({
+    message: `Order ${id} updated`,
+    id,
+    ...body,
+  });
+}
+
+// DELETE - Delete order
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+
+  // TODO: Delete from database
+  return NextResponse.json({
+    message: `Order ${id} deleted successfully`,
+  });
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { use, useState } from "react";
-import { useCartStore } from "@/store/cart-store";
+import { useCart } from "@/store/cart-store";
 
 import {
   ArrowLeft,
@@ -408,8 +408,7 @@ export default function ProductPage({
   const [images, setsImages] = useState(
     product.images
   );
-  const addItem = useCartStore((state) => state.addItem);
-
+  const addItem = useCart((state) => state.addItem);
   return (
     <main className="min-h-screen overflow-hidden bg-black text-white">
       {/* BACKGROUND */}
@@ -569,11 +568,12 @@ export default function ProductPage({
             <button
               onClick={() => {
                 addItem({
-                  id: product.id,
+                  id: String(product.id),
                   name: product.name,
                   price: product.price,
-                  image: product.images[0],
-                });
+                  image: product.images?.[0] ?? "/placeholder.png",
+                  quantity: 1,
+                })
 
                 // optional debug
                 console.log("Added to cart:", product.name);

@@ -79,7 +79,7 @@ export default function ProductClient({ product }: { product: Product }) {
         {/* ================= */}
         {/* VARIANTS */}
         {/* ================= */}
-        {product.variants?.length > 0 && (
+        {product.variants && product.variants.length > 0 && (
           <div>
             <h3 className="text-sm text-zinc-500 mb-2">Variants</h3>
             <div className="flex gap-2 flex-wrap">

@@ -4,7 +4,7 @@ import { useCart } from "@/store/cart-store";
 import { X, Plus, Minus } from "lucide-react";
 
 export default function CartDrawer({ open, setOpen }: any) {
-  const { items, removeFromCart, increase, decrease } = useCart();
+  const { items, removeItem, increase, decrease } = useCart();
 
   const total = items.reduce(
     (acc: number, item: any) => acc + item.price * item.quantity,
@@ -47,7 +47,7 @@ export default function CartDrawer({ open, setOpen }: any) {
               </button>
 
               <button
-                onClick={() => removeFromCart(item.id)}
+                onClick={() => removeItem(item.id)}
                 className="text-red-500 text-sm"
               >
                 Remove

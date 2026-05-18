@@ -1,19 +1,25 @@
-import Sidebar from "@/components/admin/Sidebar";
+// components/admin/Sidebar.tsx
+import { ReactNode } from 'react';
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+interface Props {
+  children?: ReactNode;     // ← Made optional with ?
+}
+
+export default function Sidebar({ children }: Props) {
   return (
-    <div className="flex min-h-screen bg-[#f7f7f7]">
+    <aside className="w-64 bg-white border-r border-zinc-200 min-h-screen p-6 flex-shrink-0">
+      {/* ==================== YOUR SIDEBAR CONTENT ==================== */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-zinc-800">Admin</h1>
+        {/* Add logo or title here */}
+      </div>
 
-      <Sidebar />
+      <nav className="space-y-1">
+        {/* Your navigation links go here */}
+      </nav>
 
-      <main className="flex-1 px-10 py-12">
-        {children}
-      </main>
-
-    </div>
+      {/* Render children if any are passed */}
+      {children}
+    </aside>
   );
 }
